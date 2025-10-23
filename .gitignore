@@ -1,0 +1,17 @@
+# Eclipse project files
+.classpath
+.project
+.settings/
+
+# Build directories
+bin/
+target/
+out/
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# OS files
+.DS_Store
+Thumbs.db
