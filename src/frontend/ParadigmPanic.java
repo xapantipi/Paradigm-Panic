@@ -7,6 +7,10 @@ public class ParadigmPanic extends JFrame{
 	private SwingApp titleScreen;
 	private HowToPlay instructions;
 	private Start gamestart;
+	private difficulty difficulty;
+	private Main_game_panel game_panel;
+	private Finish_w win;
+	private Finish_l loss;
 	
 	public ParadigmPanic() {
 		setTitle("Paradigm Panic!");
@@ -41,6 +45,38 @@ public class ParadigmPanic extends JFrame{
 	public void showGameStart() {
 		gamestart = new Start(this);
 		setContentPane(gamestart);
+		revalidate();
+		repaint();
+		pack();
+	}
+	
+	public void showDifficulty() {
+		difficulty = new difficulty(this);
+		setContentPane(difficulty); 
+		revalidate();
+		repaint();
+		pack();
+	} 
+	
+	public void showMainpanel() {
+		game_panel = new Main_game_panel(this);
+		setContentPane(game_panel);
+		revalidate();
+		repaint();
+		pack();
+	}
+	
+	public void showWin() {
+		win = new Finish_w(this);
+		setContentPane(win);
+		revalidate();
+		repaint();
+		pack();
+	}
+	
+	public void showLoss() {
+		loss = new Finish_l(this);
+		setContentPane(loss);
 		revalidate();
 		repaint();
 		pack();

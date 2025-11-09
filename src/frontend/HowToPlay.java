@@ -67,7 +67,7 @@ public class HowToPlay extends JPanel{
 		//create buttons
 		return_b = new JButton(ret);
 		next_b = new JButton(next);
-		prev_b = new JButton(prev);
+		prev_b = new JButton(prev); 
 		
 		//button appearance
 		for (JButton btn : new JButton[] {return_b, next_b, prev_b}) {
@@ -96,15 +96,15 @@ public class HowToPlay extends JPanel{
 		
 		prev_b.addMouseListener(new MouseAdapter() {
 			@Override
+			public void mouseClicked(MouseEvent e) {
+				prev_b.setBounds(405, 570, 100, 100);
+			}
+			@Override
 			public void mouseEntered(MouseEvent e) {
 				prev_b.setBounds(410, 579, 90, 90);
 			}
 			@Override
 			public void mouseExited(MouseEvent e) {
-				prev_b.setBounds(405, 570, 100, 100);
-			}
-			@Override
-			public void mouseClicked(MouseEvent e) {
 				prev_b.setBounds(405, 570, 100, 100);
 			}
 		});

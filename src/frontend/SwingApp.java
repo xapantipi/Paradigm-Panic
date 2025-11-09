@@ -52,8 +52,8 @@ public class SwingApp extends JPanel{
 		leaderboard_h = Icons.icon("leaderboard(c).png", 320, 75);
 		
 		//sound buttons
-		sound = Icons.icon("sound button.png", 50, 50);
-		sound_m = Icons.icon("sound off.png", 50, 50);
+		sound = Icons.icon("volume.png", 100, 100);
+		sound_m = Icons.icon("mute.png", 100, 100);
 		
 		//create buttons
 		start_b = new JButton(start_n);
@@ -153,7 +153,7 @@ public class SwingApp extends JPanel{
 		start_b.setBounds(650, 412, 240, 56);
 		howTo_b.setBounds(615, 486, 320, 56);
 		leaderboard_b.setBounds(600, 560, 350, 56);
-		sound_b.setBounds(1450, 750, 50, 50);
+		sound_b.setBounds(1350, 700, 100, 100);
 		
 		bkg.revalidate();
 		bkg.repaint();
