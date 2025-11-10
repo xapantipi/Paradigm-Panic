@@ -17,6 +17,7 @@ public class Start extends JPanel{
 	private ImagePanel startbkg;
 	private JButton continue_b, return_b;
 	private ImageIcon continue_n, ret;	
+	private ImageIcon continue_h, ret_h;
 	
 	//for name
 	private String name = "Enter name_";
@@ -99,8 +100,11 @@ public class Start extends JPanel{
 		//------------ BUTTON AVENUE ---------------
 		
 		//return button just in case u want to exit
-		ret = Icons.icon("return button.png", 50, 50);
+		ret = Icons.icon("return button.png", 60, 60);
+		ret_h = Icons.icon("return button.png", 70, 70);
+		
 		continue_n = Icons.icon("continue.png", 250, 65);
+		continue_h = Icons.icon("continue.png" , 255, 70);
 		
 		//creating buttons
 		return_b = new JButton(ret);
@@ -115,6 +119,36 @@ public class Start extends JPanel{
 			btn.setFocusable(false);
 			btn.setOpaque(false);
 		}
+		
+		return_b.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				return_b.setIcon(ret_h);
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				return_b.setIcon(ret);
+			}
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				return_b.setIcon(ret);
+			}
+		});
+		
+		continue_b.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				continue_b.setIcon(continue_h);
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				continue_b.setIcon(continue_n);
+			}
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				continue_b.setIcon(continue_n);
+			}
+		});
 		
 		
 		//actions for buttons
@@ -323,7 +357,7 @@ class difficulty extends JPanel {
 			}
 		});
 		
-		//----------------- BUTTON ACTIONS -------------------------\
+		//----------------- BUTTON ACTIONS -------------------------
 		easy_b.addActionListener(e-> {
 			System.out.println("Difficulty: easy");
 			frame.showMainpanel();

@@ -2,6 +2,8 @@ package frontend;
 
 import java.awt.*;
 import java.awt.event.*;
+import java.io.InputStream;
+
 import javax.swing.*;
 
 /*
@@ -21,12 +23,41 @@ public class Main_game_panel extends JPanel{
 	private JButton intern_b, fifty_b, code_b, recharge_b, unavail_b, ans_1b, ans_2b, ans_3b, win, loss, ans_4b;
 	private ImageIcon intern_h, fifty_h, code_h;
 	private ImageIcon intern_n, fifty_n, code_n, recharge_n, unavail_n, ans_1, answer, correct, wrong;
-	private ImageIcon screen, timer_screen;
+	//private ImageIcon screen, timer_screen;
 	
 	//timer and RP holder
-	private JLabel timer, rp_holder;
-	private ImageIcon holder;
-	private JPanel rp_panel, tile_panel;
+	private JLabel timer, points;
+	private Image screen;
+	private ImagePanel t_screen, r_screen;
+	private JPanel rp_panel, time_panel;
+	private Font font, g_font;
+	
+	//for questions and choices
+	private JLabel ques, choice_a, choice_b, choice_c, choice_d;
+	private JPanel question;
+	
+	//loading font
+	private void loadGameFontIfAvailable() {
+		try(InputStream is = getClass().getResourceAsStream("/resources/font/pixelFont.ttf")) {
+			if (is != null) {
+				Font f = Font.createFont(Font.TRUETYPE_FONT, is);
+				font = f.deriveFont(25f);
+			}
+		} catch (Exception ignore) {
+			//catch phrase is empty
+		}
+	}
+	
+	private void mainGameFont() {
+		try(InputStream is = getClass().getResourceAsStream("/resources/font/LowresPixel.otf")) {
+			if (is != null) {
+				Font f = Font.createFont(Font.TRUETYPE_FONT, is);
+				g_font = f.deriveFont(25f);
+			}
+		} catch (Exception ignore) {
+			//catch phrase is empty
+		}
+	}
 	
 	public Main_game_panel (ParadigmPanic frame) {
 		this.frame = frame;
@@ -42,17 +73,44 @@ public class Main_game_panel extends JPanel{
 		
 		//---------------- RIGHT SIDE OF THE SCREEN --------------------
 		
-		holder = new ImageIcon(getClass().getResource("/resources/images/screen.png"));
+		loadGameFontIfAvailable();
 		
-		timer = new JLabel(holder);
-		timer.setHorizontalTextPosition(JLabel.CENTER);
-		timer.setVerticalTextPosition(JLabel.CENTER);
-		//timer.setText("00:30");
+		screen = new ImageIcon(getClass().getResource("/resources/images/screen.png")).getImage();
+		t_screen = new ImagePanel(screen);									//timer screen bkg/holder
+		r_screen = new ImagePanel(screen);									//reputation points screen bkg/holder
 		
-		timer.setAlignmentX(Component.CENTER_ALIGNMENT);
-		rp_panel.add(Box.createVerticalStrut(16));
-		rp_panel.add(timer);
-		rp_panel.add(Box.createVerticalGlue());
+		time_panel = new JPanel();
+		time_panel.setBackground(new Color(0, 0, 0, 150));
+		time_panel.setBounds(35, 200, 200, 80);
+		time_panel.setLayout(new FlowLayout());
+		t_screen.add(time_panel);
+		
+		//counter
+		timer = new JLabel("00:00");
+		timer.setFont(font);
+		timer.setForeground(Color.WHITE);
+		t_screen.add(timer);
+		
+		//tO center text
+		t_screen.setLayout(new BorderLayout());
+		t_screen.add(timer, BorderLayout.CENTER);
+		timer.setHorizontalAlignment(SwingConstants.CENTER);
+		
+		rp_panel = new JPanel();
+		rp_panel = new JPanel();
+		rp_panel.setBackground(new Color(0, 0, 0, 0));
+		rp_panel.setBounds(35, 200, 200, 80);
+		rp_panel.setLayout(new FlowLayout());
+		r_screen.add(rp_panel);
+		
+		points = new JLabel("20 PTS");
+		points.setFont(font);
+		points.setForeground(Color.WHITE);
+		r_screen.add(points);
+		
+		r_screen.setLayout(new BorderLayout());
+		r_screen.add(points, BorderLayout.CENTER);
+		points.setHorizontalAlignment(SwingConstants.CENTER);
 		
 		// -------------- BUTTONS NANAMAN ----------------
 		
@@ -81,10 +139,10 @@ public class Main_game_panel extends JPanel{
 		loss = new JButton();
 		
 		//answer buttons
-		ans_1b = new JButton(ans_1);
-		ans_2b = new JButton(ans_1);
-		ans_3b = new JButton(ans_1);
-		ans_4b = new JButton(ans_1);
+		ans_1b = new JButton("He worked in the field", ans_1);
+		ans_2b = new JButton("He had an outstanding performance", ans_1);
+		ans_3b = new JButton("Option 3", ans_1);
+		ans_4b = new JButton("Option 4", ans_1);
 		
 		//button appearance
 		for (JButton button : new JButton[] {intern_b, fifty_b, unavail_b, ans_1b, ans_2b, ans_3b, ans_4b, code_b}) {
@@ -93,6 +151,42 @@ public class Main_game_panel extends JPanel{
 			button.setFocusable(false);
 			button.setOpaque(false);
 		}
+		
+		// -------------- FOR QUESTIONS AND CHOICES -------------------
+		
+		mainGameFont();
+		
+		question = new JPanel();
+		question.setBackground(new Color(0, 0, 0, 0));
+		question.setSize(new Dimension(792, 385));
+		question.setLayout(new BorderLayout());
+		
+		ques = new JLabel("Why did the scarecrow become successful in his career?");
+		ques.setFont(g_font);
+		ques.setForeground(Color.BLACK);
+		ques.setHorizontalAlignment(SwingConstants.CENTER);
+		question.add(ques, BorderLayout.CENTER);
+		
+		//buttons
+		ans_1b.setHorizontalTextPosition(SwingConstants.CENTER);
+		ans_1b.setVerticalTextPosition(SwingConstants.CENTER);
+		ans_1b.setFont(g_font);
+		ans_1b.setForeground(Color.BLACK);
+		
+		ans_2b.setHorizontalTextPosition(SwingConstants.CENTER);
+		ans_2b.setVerticalTextPosition(SwingConstants.CENTER);
+		ans_2b.setFont(g_font);
+		ans_2b.setForeground(Color.BLACK);
+		
+		ans_3b.setHorizontalTextPosition(SwingConstants.CENTER);
+		ans_3b.setVerticalTextPosition(SwingConstants.CENTER);
+		ans_3b.setFont(g_font);
+		ans_3b.setForeground(Color.BLACK);
+		
+		ans_4b.setHorizontalTextPosition(SwingConstants.CENTER);
+		ans_4b.setVerticalTextPosition(SwingConstants.CENTER);
+		ans_4b.setFont(g_font);
+		ans_4b.setForeground(Color.BLACK);
 		
 		// -------------- BUTTON SHENANEGANS ------------
 		
@@ -170,6 +264,9 @@ public class Main_game_panel extends JPanel{
 		ans_2b.setBounds(754, 520, 460, 125);
 		ans_3b.setBounds(317, 620, 460, 125);
 		ans_4b.setBounds(754, 620, 460, 125);
+		t_screen.setBounds(1250, 150, 200, 80);
+		r_screen.setBounds(1250, 300, 200, 80);
+		question.setBounds(375, 112, 792, 385);
 		
 		bkgholder.add(intern_b);
 		bkgholder.add(fifty_b);
@@ -178,6 +275,9 @@ public class Main_game_panel extends JPanel{
 		bkgholder.add(ans_2b);
 		bkgholder.add(ans_3b);
 		bkgholder.add(ans_4b);
+		bkgholder.add(t_screen);
+		bkgholder.add(r_screen);
+		bkgholder.add(question);
 		
 		bkgholder.add(win);
 		bkgholder.add(loss);

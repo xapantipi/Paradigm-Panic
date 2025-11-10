@@ -11,6 +11,7 @@ public class ParadigmPanic extends JFrame{
 	private Main_game_panel game_panel;
 	private Finish_w win;
 	private Finish_l loss;
+	private Leaderboard1 diff;
 	
 	public ParadigmPanic() {
 		setTitle("Paradigm Panic!");
@@ -77,6 +78,14 @@ public class ParadigmPanic extends JFrame{
 	public void showLoss() {
 		loss = new Finish_l(this);
 		setContentPane(loss);
+		revalidate();
+		repaint();
+		pack();
+	}
+	
+	public void showLead() {
+		diff = new Leaderboard1(this);
+		setContentPane(diff);
 		revalidate();
 		repaint();
 		pack();

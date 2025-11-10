@@ -141,6 +141,9 @@ public class SwingApp extends JPanel{
 		
 		leaderboard_b.addActionListener(e -> {
 			System.out.println("Leaderboard button clicked");
+			frame.showLead();
+			frame.revalidate();
+			frame.repaint();
 		});
 		
 		
