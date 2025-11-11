@@ -266,7 +266,7 @@ class difficulty extends JPanel {
 		
 		bkgimg1 = new ImageIcon(getClass().getResource("/resources/images/difficulty bkg.png")).getImage();
 		d_startbkg = new ImagePanel(bkgimg1);
-		d_startbkg.setLayout(null);
+		//d_startbkg.setLayout(null);
 		
 		
 		//---------------- BUTTONS AREA -----------------------

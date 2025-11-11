@@ -3,6 +3,7 @@ package frontend;
 import java.awt.*;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
+import java.io.InputStream;
 
 import javax.swing.*;
 
@@ -119,18 +120,21 @@ public class Leaderboard1 extends JPanel{
 		//----------------- BUTTON ACTIONS -------------------------
 		easy_b.addActionListener(e-> {
 			System.out.println("Difficulty: easy");
+			frame.leadeasy();
 			revalidate();
 			repaint();
 		});
 		
 		inter_b.addActionListener(e -> {
 			System.out.println("Difficulty: intermediate");
+			frame.leadinter();
 			revalidate();
 			repaint();
 		});
 		
 		hard_b.addActionListener(e -> {
 			System.out.println("Difficulty: Hard");
+			frame.leadhard();
 			revalidate();
 			repaint();
 		});
@@ -163,3 +167,490 @@ public class Leaderboard1 extends JPanel{
 		bkgimg.repaint();
 	}
 }
+
+class leaderboard_e extends JPanel{
+	
+	private final ParadigmPanic frame;
+	
+	private Image img;
+	private ImagePanel bkgimg;
+	
+	private Icons icon;
+	
+	private JButton ret;
+	private ImageIcon ret_n, ret_h;
+	
+	private JLabel first, second, third, forth, fifth;
+	private JPanel p1, p2, p3, p4, p5;
+	private Font font;
+	
+	//loading font
+	private void loadGameFontIfAvailable() {
+		try(InputStream is = getClass().getResourceAsStream("/resources/font/pixelFont.ttf")) {
+			if (is != null) {
+				Font f = Font.createFont(Font.TRUETYPE_FONT, is);
+				font = f.deriveFont(20f);
+			}
+		} catch (Exception ignore) {
+			//catch phrase is empty
+		}
+	}
+	
+	public leaderboard_e(ParadigmPanic frame) {
+		this.frame = frame;
+		
+		img = new ImageIcon(getClass().getResource("/resources/images/lead_e.png")).getImage();
+		bkgimg = new ImagePanel(img);
+		
+		// ------------- LOADING ASSETS -------------
+		
+		ret_n = Icons.icon("return button.png", 60, 60);
+		ret_h = Icons.icon("return button.png", 70, 70);
+		
+		// ----------------- LOADING ASSETS -------------
+		
+		ret = new JButton(ret_n);
+		
+		//button appearance
+		for (JButton button : new JButton[] {ret}) {
+			button.setBorderPainted(false);
+			button.setContentAreaFilled(false);
+			button.setFocusable(false);
+			button.setOpaque(false);
+		}
+		
+		// --------------- ORDER -------------------
+		
+		loadGameFontIfAvailable();
+		
+		p1 = new JPanel();
+		p1.setBackground(new Color(0, 0, 0, 0));
+		p1.setSize(new Dimension(700, 40));
+		
+		first = new JLabel ("Braised_pork_ribs     --     50");
+		first.setFont(font);
+		first.setForeground(Color.white);
+		first.setHorizontalAlignment(SwingConstants.CENTER);
+		p1.add(first, BorderLayout.CENTER);
+		
+		p2 = new JPanel();
+		p2.setBackground(new Color(0, 0, 0, 0));
+		p2.setSize(new Dimension(700, 40));
+		
+		second = new JLabel ("Braised_pork_ribs     --     50");
+		second.setFont(font);
+		second.setForeground(Color.white);
+		second.setHorizontalAlignment(SwingConstants.CENTER);
+		p2.add(second, BorderLayout.CENTER);
+		
+		p3 = new JPanel();
+		p3.setBackground(new Color(0, 0, 0, 0));
+		p3.setSize(new Dimension(700, 40));
+		
+		third = new JLabel ("Braised_pork_ribs     --     50");
+		third.setFont(font);
+		third.setForeground(Color.white);
+		third.setHorizontalAlignment(SwingConstants.CENTER);
+		p3.add(third, BorderLayout.CENTER);
+		
+		p4 = new JPanel();
+		p4.setBackground(new Color(0, 0, 0, 0));
+		p4.setSize(new Dimension(700, 40));
+		
+		forth = new JLabel ("Braised_pork_ribs     --     50");
+		forth.setFont(font);
+		forth.setForeground(Color.white);
+		forth.setHorizontalAlignment(SwingConstants.CENTER);
+		p4.add(forth, BorderLayout.CENTER);
+		
+		p5 = new JPanel();
+		p5.setBackground(new Color(0, 0, 0, 0));
+		p5.setSize(new Dimension(700, 40));
+		
+		fifth = new JLabel ("Braised_pork_ribs     --     50");
+		fifth.setFont(font);
+		fifth.setForeground(Color.white);
+		fifth.setHorizontalAlignment(SwingConstants.CENTER);
+		p5.add(fifth, BorderLayout.CENTER);
+		
+		// --------------- FUNCTIONALITIES ---------------
+		
+		ret.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				ret.setIcon(ret_h);
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				ret.setIcon(ret_n);
+			}
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				ret.setIcon(ret_n);
+			}
+		});
+		
+		ret.addActionListener( e -> {
+			System.out.println("Return");
+			frame.showTitleScreen();
+			revalidate();
+			repaint();
+		});
+		
+		// ---------------- FORMATTING ------------------
+		
+		setLayout(new BorderLayout());
+		setPreferredSize(new Dimension(img.getWidth(frame), img.getHeight(frame)));
+		add(bkgimg, BorderLayout.CENTER);
+		
+		ret.setBounds(30, 25, 100, 100);
+		p1.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 220, 700, 40);
+		p2.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 290, 700, 40);
+		p3.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 360, 700, 40);
+		p4.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 430, 700, 40);
+		p5.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 500, 700, 40);
+		
+		bkgimg.add(ret);
+		bkgimg.add(p1);
+		bkgimg.add(p2);
+		bkgimg.add(p3);
+		bkgimg.add(p4);
+		bkgimg.add(p5);
+		
+		bkgimg.revalidate();
+		bkgimg.repaint();
+	}
+}
+
+class leaderboard_i extends JPanel{
+	
+	private final ParadigmPanic frame;
+	
+	private Image img;
+	private ImagePanel bkgimg;
+	
+	private Icons icon;
+	
+	private JButton ret;
+	private ImageIcon ret_n, ret_h;
+	
+	private JLabel first, second, third, forth, fifth;
+	private JPanel p1, p2, p3, p4, p5;
+	private Font font;
+	
+	//loading font
+	private void loadGameFontIfAvailable() {
+		try(InputStream is = getClass().getResourceAsStream("/resources/font/pixelFont.ttf")) {
+			if (is != null) {
+				Font f = Font.createFont(Font.TRUETYPE_FONT, is);
+				font = f.deriveFont(20f);
+			}
+		} catch (Exception ignore) {
+			//catch phrase is empty
+		}
+	}
+	
+	public leaderboard_i(ParadigmPanic frame) {
+		this.frame = frame;
+		
+		img = new ImageIcon(getClass().getResource("/resources/images/lead_e.png")).getImage();
+		bkgimg = new ImagePanel(img);
+		
+		// ------------- LOADING ASSETS -------------
+		
+		ret_n = Icons.icon("return button.png", 60, 60);
+		ret_h = Icons.icon("return button.png", 70, 70);
+		
+		// ----------------- LOADING ASSETS -------------
+		
+		ret = new JButton(ret_n);
+		
+		//button appearance
+		for (JButton button : new JButton[] {ret}) {
+			button.setBorderPainted(false);
+			button.setContentAreaFilled(false);
+			button.setFocusable(false);
+			button.setOpaque(false);
+		}
+		
+		// --------------- ORDER -------------------
+		
+		loadGameFontIfAvailable();
+		
+		p1 = new JPanel();
+		p1.setBackground(new Color(0, 0, 0, 0));
+		p1.setSize(new Dimension(700, 40));
+		
+		first = new JLabel ("Braised_pork_ribs     --     50");
+		first.setFont(font);
+		first.setForeground(Color.white);
+		first.setHorizontalAlignment(SwingConstants.CENTER);
+		p1.add(first, BorderLayout.CENTER);
+		
+		p2 = new JPanel();
+		p2.setBackground(new Color(0, 0, 0, 0));
+		p2.setSize(new Dimension(700, 40));
+		
+		second = new JLabel ("Braised_pork_ribs     --     50");
+		second.setFont(font);
+		second.setForeground(Color.white);
+		second.setHorizontalAlignment(SwingConstants.CENTER);
+		p2.add(second, BorderLayout.CENTER);
+		
+		p3 = new JPanel();
+		p3.setBackground(new Color(0, 0, 0, 0));
+		p3.setSize(new Dimension(700, 40));
+		
+		third = new JLabel ("Braised_pork_ribs     --     50");
+		third.setFont(font);
+		third.setForeground(Color.white);
+		third.setHorizontalAlignment(SwingConstants.CENTER);
+		p3.add(third, BorderLayout.CENTER);
+		
+		p4 = new JPanel();
+		p4.setBackground(new Color(0, 0, 0, 0));
+		p4.setSize(new Dimension(700, 40));
+		
+		forth = new JLabel ("Braised_pork_ribs     --     50");
+		forth.setFont(font);
+		forth.setForeground(Color.white);
+		forth.setHorizontalAlignment(SwingConstants.CENTER);
+		p4.add(forth, BorderLayout.CENTER);
+		
+		p5 = new JPanel();
+		p5.setBackground(new Color(0, 0, 0, 0));
+		p5.setSize(new Dimension(700, 40));
+		
+		fifth = new JLabel ("Braised_pork_ribs     --     50");
+		fifth.setFont(font);
+		fifth.setForeground(Color.white);
+		fifth.setHorizontalAlignment(SwingConstants.CENTER);
+		p5.add(fifth, BorderLayout.CENTER);
+		
+		// --------------- FUNCTIONALITIES ---------------
+		
+		ret.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				ret.setIcon(ret_h);
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				ret.setIcon(ret_n);
+			}
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				ret.setIcon(ret_n);
+			}
+		});
+		
+		ret.addActionListener( e -> {
+			System.out.println("Return");
+			frame.showTitleScreen();
+			revalidate();
+			repaint();
+		});
+		
+		// ---------------- FORMATTING ------------------
+		
+		setLayout(new BorderLayout());
+		setPreferredSize(new Dimension(img.getWidth(frame), img.getHeight(frame)));
+		add(bkgimg, BorderLayout.CENTER);
+		
+		ret.setBounds(30, 25, 100, 100);
+		p1.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 220, 700, 40);
+		p2.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 290, 700, 40);
+		p3.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 360, 700, 40);
+		p4.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 430, 700, 40);
+		p5.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 500, 700, 40);
+		
+		bkgimg.add(ret);
+		bkgimg.add(p1);
+		bkgimg.add(p2);
+		bkgimg.add(p3);
+		bkgimg.add(p4);
+		bkgimg.add(p5);
+		
+		bkgimg.revalidate();
+		bkgimg.repaint();
+	}
+}
+
+class leaderboard_h extends JPanel{
+	
+	private final ParadigmPanic frame;
+	
+	private Image img;
+	private ImagePanel bkgimg;
+	
+	private Icons icon;
+	
+	private JButton ret;
+	private ImageIcon ret_n, ret_h;
+	
+	private JLabel first, second, third, forth, fifth;
+	private JPanel p1, p2, p3, p4, p5;
+	private Font font;
+	
+	//loading font
+	private void loadGameFontIfAvailable() {
+		try(InputStream is = getClass().getResourceAsStream("/resources/font/pixelFont.ttf")) {
+			if (is != null) {
+				Font f = Font.createFont(Font.TRUETYPE_FONT, is);
+				font = f.deriveFont(20f);
+			}
+		} catch (Exception ignore) {
+			//catch phrase is empty
+		}
+	}
+	
+	public leaderboard_h(ParadigmPanic frame) {
+		this.frame = frame;
+		
+		img = new ImageIcon(getClass().getResource("/resources/images/lead_e.png")).getImage();
+		bkgimg = new ImagePanel(img);
+		
+		// ------------- LOADING ASSETS -------------
+		
+		ret_n = Icons.icon("return button.png", 60, 60);
+		ret_h = Icons.icon("return button.png", 70, 70);
+		
+		// ----------------- LOADING ASSETS -------------
+		
+		ret = new JButton(ret_n);
+		
+		//button appearance
+		for (JButton button : new JButton[] {ret}) {
+			button.setBorderPainted(false);
+			button.setContentAreaFilled(false);
+			button.setFocusable(false);
+			button.setOpaque(false);
+		}
+		
+		// --------------- ORDER -------------------
+		
+		loadGameFontIfAvailable();
+		
+		p1 = new JPanel();
+		p1.setBackground(new Color(0, 0, 0, 0));
+		p1.setSize(new Dimension(700, 40));
+		
+		first = new JLabel ("Braised_pork_ribs     --     50");
+		first.setFont(font);
+		first.setForeground(Color.white);
+		first.setHorizontalAlignment(SwingConstants.CENTER);
+		p1.add(first, BorderLayout.CENTER);
+		
+		p2 = new JPanel();
+		p2.setBackground(new Color(0, 0, 0, 0));
+		p2.setSize(new Dimension(700, 40));
+		
+		second = new JLabel ("Braised_pork_ribs     --     50");
+		second.setFont(font);
+		second.setForeground(Color.white);
+		second.setHorizontalAlignment(SwingConstants.CENTER);
+		p2.add(second, BorderLayout.CENTER);
+		
+		p3 = new JPanel();
+		p3.setBackground(new Color(0, 0, 0, 0));
+		p3.setSize(new Dimension(700, 40));
+		
+		third = new JLabel ("Braised_pork_ribs     --     50");
+		third.setFont(font);
+		third.setForeground(Color.white);
+		third.setHorizontalAlignment(SwingConstants.CENTER);
+		p3.add(third, BorderLayout.CENTER);
+		
+		p4 = new JPanel();
+		p4.setBackground(new Color(0, 0, 0, 0));
+		p4.setSize(new Dimension(700, 40));
+		
+		forth = new JLabel ("Braised_pork_ribs     --     50");
+		forth.setFont(font);
+		forth.setForeground(Color.white);
+		forth.setHorizontalAlignment(SwingConstants.CENTER);
+		p4.add(forth, BorderLayout.CENTER);
+		
+		p5 = new JPanel();
+		p5.setBackground(new Color(0, 0, 0, 0));
+		p5.setSize(new Dimension(700, 40));
+		
+		fifth = new JLabel ("Braised_pork_ribs     --     50");
+		fifth.setFont(font);
+		fifth.setForeground(Color.white);
+		fifth.setHorizontalAlignment(SwingConstants.CENTER);
+		p5.add(fifth, BorderLayout.CENTER);
+		
+		// --------------- FUNCTIONALITIES ---------------
+		
+		ret.addMouseListener(new MouseAdapter() {
+			@Override
+			public void mouseEntered(MouseEvent e) {
+				ret.setIcon(ret_h);
+			}
+			@Override
+			public void mouseExited(MouseEvent e) {
+				ret.setIcon(ret_n);
+			}
+			@Override
+			public void mouseClicked(MouseEvent e) {
+				ret.setIcon(ret_n);
+			}
+		});
+		
+		ret.addActionListener( e -> {
+			System.out.println("Return");
+			frame.showTitleScreen();
+			revalidate();
+			repaint();
+		});
+		
+		// ---------------- FORMATTING ------------------
+		
+		setLayout(new BorderLayout());
+		setPreferredSize(new Dimension(img.getWidth(frame), img.getHeight(frame)));
+		add(bkgimg, BorderLayout.CENTER);
+		
+		ret.setBounds(30, 25, 100, 100);
+		p1.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 220, 700, 40);
+		p2.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 290, 700, 40);
+		p3.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 360, 700, 40);
+		p4.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 430, 700, 40);
+		p5.setBounds((frame.getWidth() / 2) - (p1.getWidth() / 2), 500, 700, 40);
+		
+		bkgimg.add(ret);
+		bkgimg.add(p1);
+		bkgimg.add(p2);
+		bkgimg.add(p3);
+		bkgimg.add(p4);
+		bkgimg.add(p5);
+		
+		bkgimg.revalidate();
+		bkgimg.repaint();
+	}
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

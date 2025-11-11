@@ -12,6 +12,9 @@ public class ParadigmPanic extends JFrame{
 	private Finish_w win;
 	private Finish_l loss;
 	private Leaderboard1 diff;
+	private leaderboard_e easy;
+	private leaderboard_i inter;
+	private leaderboard_h hard;
 	
 	public ParadigmPanic() {
 		setTitle("Paradigm Panic!");
@@ -86,6 +89,30 @@ public class ParadigmPanic extends JFrame{
 	public void showLead() {
 		diff = new Leaderboard1(this);
 		setContentPane(diff);
+		revalidate();
+		repaint();
+		pack();
+	}
+	
+	public void leadeasy() {
+		easy = new leaderboard_e(this);
+		setContentPane(easy);
+		revalidate();
+		repaint();
+		pack();
+	}
+	
+	public void leadinter() {
+		inter = new leaderboard_i(this);
+		setContentPane(inter);
+		revalidate();
+		repaint();
+		pack();
+	}
+	
+	public void leadhard() {
+		hard = new leaderboard_h(this);
+		setContentPane(hard);
 		revalidate();
 		repaint();
 		pack();
