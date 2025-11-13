@@ -1,6 +1,7 @@
 package frontend;
 
 import java.awt.*;
+import java.util.*;
 import java.awt.event.*;
 import java.io.InputStream;
 
@@ -14,6 +15,12 @@ import javax.swing.*;
 
 public class Main_game_panel extends JPanel{
 	private ParadigmPanic frame;
+	
+	//button statuses
+	private boolean askI_status;
+	private boolean fifty_status;
+	private boolean snippet_status;
+	private boolean answered1, answered2, answered3, answered4;
 	
 	private Icons icon;
 	private Image img;						//bkg image
@@ -31,6 +38,12 @@ public class Main_game_panel extends JPanel{
 	private ImagePanel t_screen, r_screen;
 	private JPanel rp_panel, time_panel;
 	private Font font, g_font;
+	
+	//lifeline screen
+	private JLabel hints;
+	private ImagePanel h_screen;
+	private JPanel hint;
+	private Image ask;
 	
 	//for questions and choices
 	private JLabel ques, choice_a, choice_b, choice_c, choice_d;
@@ -62,6 +75,16 @@ public class Main_game_panel extends JPanel{
 	public Main_game_panel (ParadigmPanic frame) {
 		this.frame = frame;
 		
+		//for lifeline button status, if true button has been clicked, if false button is idle
+		askI_status = false;
+		fifty_status = false;
+		snippet_status = false;
+		answered1 = false;
+		answered2 = false;
+		answered3 = false;
+		answered4 = false;
+		
+		
 		// -------------- BACKGROUND SETUP --------------
 		
 		img = new ImageIcon(getClass().getResource("/resources/images/question page.png")).getImage();
@@ -80,7 +103,7 @@ public class Main_game_panel extends JPanel{
 		r_screen = new ImagePanel(screen);									//reputation points screen bkg/holder
 		
 		time_panel = new JPanel();
-		time_panel.setBackground(new Color(0, 0, 0, 150));
+		time_panel.setBackground(new Color(0, 0, 0, 0));
 		time_panel.setBounds(35, 200, 200, 80);
 		time_panel.setLayout(new FlowLayout());
 		t_screen.add(time_panel);
@@ -89,7 +112,6 @@ public class Main_game_panel extends JPanel{
 		timer = new JLabel("00:00");
 		timer.setFont(font);
 		timer.setForeground(Color.WHITE);
-		t_screen.add(timer);
 		
 		//tO center text
 		t_screen.setLayout(new BorderLayout());
@@ -106,11 +128,35 @@ public class Main_game_panel extends JPanel{
 		points = new JLabel("20 PTS");
 		points.setFont(font);
 		points.setForeground(Color.WHITE);
-		r_screen.add(points);
 		
 		r_screen.setLayout(new BorderLayout());
 		r_screen.add(points, BorderLayout.CENTER);
 		points.setHorizontalAlignment(SwingConstants.CENTER);
+		
+		// -------------- LIFE LINE SCREEN SET UP ---------------
+		
+		mainGameFont();
+		
+		ask = new ImageIcon(getClass().getResource("/resources/images/ask bubble.png")).getImage();
+		
+		h_screen = new ImagePanel(ask);									//screen where the hint will show up
+		hint = new JPanel();
+		hint.setBackground(new Color(0, 0, 0, 0));
+		hint.setBounds(0, 450, 350, 450);
+		hint.setLayout(new FlowLayout());
+		
+		h_screen.setBackground(new Color(0, 0, 0, 0));
+		h_screen.add(hint);
+		
+		//hint content
+		hints = new JLabel("Lifelife content");
+		hints.setFont(g_font);
+		hints.setForeground(Color.black);
+		
+		h_screen.setLayout(new BorderLayout());
+		h_screen.add(hints, BorderLayout.CENTER);
+		hints.setHorizontalAlignment(SwingConstants.CENTER);
+		
 		
 		// -------------- BUTTONS NANAMAN ----------------
 		
@@ -154,8 +200,6 @@ public class Main_game_panel extends JPanel{
 		
 		// -------------- FOR QUESTIONS AND CHOICES -------------------
 		
-		mainGameFont();
-		
 		question = new JPanel();
 		question.setBackground(new Color(0, 0, 0, 0));
 		question.setSize(new Dimension(792, 385));
@@ -190,31 +234,61 @@ public class Main_game_panel extends JPanel{
 		
 		// -------------- BUTTON SHENANEGANS ------------
 		
+		/*
+		 * NOTE: remove boolean button status = false in final output
+		 * button status = false is only there for the sake of testing
+		 * since in the real game players can only pick on lifeline
+		 */
+		
 		ans_1b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				ans_1b.setIcon(answer);
+				if (!answered1 && !answered2 && !answered3 && !answered4) {
+					ans_1b.setIcon(answer);
+					answered1 = true;
+				} else {
+					ans_1b.setIcon(ans_1);
+					answered1 = false;
+				}
 			}
 		});
 		
 		ans_2b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				ans_2b.setIcon(answer);
+				if (!answered1 && !answered2 && !answered3 && !answered4) {
+					ans_2b.setIcon(answer);
+					answered2 = true;
+				} else {
+					ans_2b.setIcon(ans_1);
+					answered2 = false;
+				}
 			}
 		});
 		
 		ans_3b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				ans_3b.setIcon(answer);
+				if (!answered1 && !answered2 && !answered3 && !answered4) {
+					ans_3b.setIcon(answer);
+					answered3 = true;
+				} else {
+					ans_3b.setIcon(ans_1);
+					answered3 = false;
+				}
 			}
 		});
 		
 		ans_4b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				ans_4b.setIcon(answer);
+				if (!answered1 && !answered2 && !answered3 && !answered4) {
+					ans_4b.setIcon(answer);
+					answered4 = true;
+				} else {
+					ans_4b.setIcon(ans_1);
+					answered4 = false;
+				}
 			}
 		});
 		
@@ -222,24 +296,78 @@ public class Main_game_panel extends JPanel{
 		intern_b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				intern_b.setIcon(intern_h);
+				if (!askI_status && !fifty_status && !snippet_status) {
+					intern_b.setIcon(intern_h);
+					askI_status = true;
+				} else {
+					intern_b.setIcon(intern_n);
+					askI_status = false;
+				}
 			}
 		});
 		
 		fifty_b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				fifty_b.setIcon(fifty_h);
+				if (!fifty_status && !askI_status && !snippet_status) {
+					fifty_b.setIcon(fifty_h);
+					fifty_status = true;
+				} else {
+					fifty_b.setIcon(fifty_n);
+					fifty_status = false;
+				}
 			}
 		});
 		
 		code_b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
-				code_b.setIcon(code_h);
+				if (!snippet_status && !fifty_status && !askI_status) {
+					code_b.setIcon(code_h);
+					snippet_status = true;
+				} else {
+					code_b.setIcon(code_n);
+					snippet_status = false;
+				}
 			}
 		});
 		
+		//action listener for lifeline butons
+		
+		intern_b.addActionListener(e -> {
+			if (!askI_status) {
+				bkgholder.add(h_screen);
+			} else {
+				bkgholder.remove(h_screen);
+			}
+			repaint();
+			revalidate();
+		});
+		
+		fifty_b.addActionListener(e -> {
+			if (!fifty_status) {
+				//temporary for the sake of testing
+				//remove in final
+				
+				bkgholder.remove(ans_3b);
+				bkgholder.remove(ans_2b);
+				
+				revalidate();
+				repaint();
+			}
+		});
+		
+		code_b.addActionListener(e -> {
+			if (!snippet_status) {
+				bkgholder.add(h_screen);
+			} else {
+				bkgholder.remove(h_screen);
+			}
+			repaint();
+			revalidate();
+		});
+		
+		//temporary la ini remove when done
 		win.addActionListener(e -> {
 			frame.showWin();
 			revalidate();
@@ -251,6 +379,8 @@ public class Main_game_panel extends JPanel{
 			revalidate();
 			repaint();
 		});
+		
+		//remove until here
 		
 		// -------------- FINAL TOUCHES ------------------
 		
@@ -267,6 +397,7 @@ public class Main_game_panel extends JPanel{
 		t_screen.setBounds(1250, 150, 200, 80);
 		r_screen.setBounds(1250, 300, 200, 80);
 		question.setBounds(375, 112, 792, 385);
+		h_screen.setBounds(0, 450, 350, 450);
 		
 		bkgholder.add(intern_b);
 		bkgholder.add(fifty_b);
