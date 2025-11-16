@@ -15,18 +15,29 @@ public class ParadigmPanic extends JFrame{
 	private leaderboard_e easy;
 	private leaderboard_i inter;
 	private leaderboard_h hard;
+	private SpalshScreen splash;
 	
 	public ParadigmPanic() {
 		setTitle("Paradigm Panic!");
 		setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-		setSize(1920, 1080);
+		setSize(1900, 1080);
 		setResizable(false);
 		
-		showTitleScreen();
+		spalshS();
+		
+		//showTitleScreen();
 		
 		setLocationRelativeTo(null);
 		setVisible(true);
 	} 
+	
+	public void spalshS() {
+		splash = new SpalshScreen(this);
+		setContentPane(splash);
+		revalidate();
+		repaint();
+		pack();
+	}
 	
 	//to show title screen
 	public void showTitleScreen() {

@@ -102,11 +102,11 @@ public class Main_game_panel extends JPanel{
 		t_screen = new ImagePanel(screen);									//timer screen bkg/holder
 		r_screen = new ImagePanel(screen);									//reputation points screen bkg/holder
 		
-		time_panel = new JPanel();
-		time_panel.setBackground(new Color(0, 0, 0, 0));
-		time_panel.setBounds(35, 200, 200, 80);
-		time_panel.setLayout(new FlowLayout());
-		t_screen.add(time_panel);
+		//time_panel = new JPanel();
+		//time_panel.setBackground(new Color(0, 0, 0, 0));
+		//time_panel.setBounds(35, 200, 200, 80);
+		//time_panel.setLayout(new FlowLayout());
+		//t_screen.add(time_panel);
 		
 		//counter
 		timer = new JLabel("00:00");
@@ -117,13 +117,13 @@ public class Main_game_panel extends JPanel{
 		t_screen.setLayout(new BorderLayout());
 		t_screen.add(timer, BorderLayout.CENTER);
 		timer.setHorizontalAlignment(SwingConstants.CENTER);
-		
-		rp_panel = new JPanel();
-		rp_panel = new JPanel();
+
+		//no need because image panel is already a jpanel since it extends JPanel
+		/*rp_panel = new JPanel();
 		rp_panel.setBackground(new Color(0, 0, 0, 0));
 		rp_panel.setBounds(35, 200, 200, 80);
 		rp_panel.setLayout(new FlowLayout());
-		r_screen.add(rp_panel);
+		r_screen.add(rp_panel);*/
 		
 		points = new JLabel("20 PTS");
 		points.setFont(font);

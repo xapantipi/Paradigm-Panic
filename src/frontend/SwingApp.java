@@ -38,18 +38,18 @@ public class SwingApp extends JPanel{
 		//buttons
 		
 		//start button
-		start_n = Icons.icon("start(u).png", 300, 75);
-		start_h = Icons.icon("start(c).png", 375, 75);
+		start_n = Icons.icon("start(u).png", 450, 100);
+		start_h = Icons.icon("start(c).png", 450, 100);
 
 		
 		//how to play button
-		howTo_n = Icons.icon("howTo(u).png", 300, 75);
-		howTo_h = Icons.icon("howTo(c).png", 375, 75);
+		howTo_n = Icons.icon("howTo(u).png", 450, 100);
+		howTo_h = Icons.icon("htp.png", 450, 100);
 
 		
 		//leaderboard button
-		leaderboard_n = Icons.icon("leaderboard(u).png", 300, 75);
-		leaderboard_h = Icons.icon("leaderboard(c).png", 320, 75);
+		leaderboard_n = Icons.icon("leaderboard(u).png", 450, 100);
+		leaderboard_h = Icons.icon("leaderboard(c).png", 450, 100);
 		
 		//sound buttons
 		sound = Icons.icon("volume.png", 100, 100);
@@ -86,12 +86,10 @@ public class SwingApp extends JPanel{
 			@Override
 			public void mouseEntered(MouseEvent e) {
 				howTo_b.setIcon(howTo_h);
-				howTo_b.setBounds(600, 486, 375, 56);
 			}
 			@Override
 			public void mouseExited(MouseEvent e) {
 				howTo_b.setIcon(howTo_n);
-				howTo_b.setBounds(600, 486, 300, 56);
 			}
 		}); 
 		
@@ -99,12 +97,10 @@ public class SwingApp extends JPanel{
 			@Override
 			public void mouseEntered(MouseEvent e) {
 				leaderboard_b.setIcon(leaderboard_h);
-				leaderboard_b.setBounds(590, 560, 350, 56); 
 			}
 			@Override
 			public void mouseExited(MouseEvent e) {
 				leaderboard_b.setIcon(leaderboard_n);
-				leaderboard_b.setBounds(600, 560, 350, 56);
 			}
 		}); 
 		
@@ -153,9 +149,9 @@ public class SwingApp extends JPanel{
 		bkg.add(leaderboard_b);
 		bkg.add(sound_b);
 		
-		start_b.setBounds(650, 412, 240, 56);
-		howTo_b.setBounds(615, 486, 320, 56);
-		leaderboard_b.setBounds(600, 560, 350, 56);
+		start_b.setBounds(530, 412, 450, 100);
+		howTo_b.setBounds(530, 486, 450, 100);
+		leaderboard_b.setBounds(530, 560, 450, 100);
 		sound_b.setBounds(1350, 700, 100, 100);
 		
 		bkg.revalidate();
