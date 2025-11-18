@@ -36,7 +36,7 @@ public class Main_game_panel extends JPanel{
 	private JLabel timer, points;
 	private Image screen;
 	private ImagePanel t_screen, r_screen;
-	private JPanel rp_panel, time_panel;
+	//private JPanel rp_panel, time_panel;
 	private Font font, g_font;
 	
 	//lifeline screen
@@ -296,10 +296,12 @@ public class Main_game_panel extends JPanel{
 		intern_b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
+				System.out.println("Intern lifeline clicked");
 				if (!askI_status && !fifty_status && !snippet_status) {
 					intern_b.setIcon(intern_h);
 					askI_status = true;
-				} else {
+
+				} else if (askI_status && !fifty_status && !snippet_status){
 					intern_b.setIcon(intern_n);
 					askI_status = false;
 				}
@@ -309,12 +311,10 @@ public class Main_game_panel extends JPanel{
 		fifty_b.addMouseListener(new MouseAdapter() {
 			@Override
 			public void mouseClicked(MouseEvent e) {
+				System.out.println("Fifty-fifty lifeline clicked");
 				if (!fifty_status && !askI_status && !snippet_status) {
 					fifty_b.setIcon(fifty_h);
 					fifty_status = true;
-				} else {
-					fifty_b.setIcon(fifty_n);
-					fifty_status = false;
 				}
 			}
 		});
@@ -325,7 +325,7 @@ public class Main_game_panel extends JPanel{
 				if (!snippet_status && !fifty_status && !askI_status) {
 					code_b.setIcon(code_h);
 					snippet_status = true;
-				} else {
+				} else if (snippet_status && !fifty_status && !askI_status){
 					code_b.setIcon(code_n);
 					snippet_status = false;
 				}
@@ -335,22 +335,30 @@ public class Main_game_panel extends JPanel{
 		//action listener for lifeline butons
 		
 		intern_b.addActionListener(e -> {
-			if (!askI_status) {
+			if (!askI_status && !fifty_status && !snippet_status) {
 				bkgholder.add(h_screen);
-			} else {
+				
+				System.out.println("ask intern lifeline activated");
+				
+			} else if (askI_status && !fifty_status && !snippet_status){
 				bkgholder.remove(h_screen);
+				
+				System.out.println("ask intern lifeline deactivated");
+				
 			}
 			repaint();
 			revalidate();
 		});
 		
 		fifty_b.addActionListener(e -> {
-			if (!fifty_status) {
+			if (!fifty_status && !askI_status && !snippet_status) {
 				//temporary for the sake of testing
 				//remove in final
 				
 				bkgholder.remove(ans_3b);
 				bkgholder.remove(ans_2b);
+				
+				System.out.println("50-50 lifeline activated");
 				
 				revalidate();
 				repaint();
@@ -358,10 +366,16 @@ public class Main_game_panel extends JPanel{
 		});
 		
 		code_b.addActionListener(e -> {
-			if (!snippet_status) {
+			if (!snippet_status && !fifty_status && !askI_status) {
 				bkgholder.add(h_screen);
-			} else {
+				
+				System.out.println("code snippet lifeline activated");
+				
+			} else if(snippet_status && !fifty_status && !askI_status){
 				bkgholder.remove(h_screen);
+				
+				System.out.println("code snippet lifeline deactivated");
+				
 			}
 			repaint();
 			revalidate();

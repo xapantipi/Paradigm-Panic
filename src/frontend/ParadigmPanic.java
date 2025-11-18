@@ -11,10 +11,7 @@ public class ParadigmPanic extends JFrame{
 	private Main_game_panel game_panel;
 	private Finish_w win;
 	private Finish_l loss;
-	private Leaderboard1 diff;
-	private leaderboard_e easy;
-	private leaderboard_i inter;
-	private leaderboard_h hard;
+	private LeaderBoard lead;
 	private SpalshScreen splash;
 	
 	public ParadigmPanic() {
@@ -24,8 +21,6 @@ public class ParadigmPanic extends JFrame{
 		setResizable(false);
 		
 		spalshS();
-		
-		//showTitleScreen();
 		
 		setLocationRelativeTo(null);
 		setVisible(true);
@@ -98,32 +93,8 @@ public class ParadigmPanic extends JFrame{
 	}
 	
 	public void showLead() {
-		diff = new Leaderboard1(this);
-		setContentPane(diff);
-		revalidate();
-		repaint();
-		pack();
-	}
-	
-	public void leadeasy() {
-		easy = new leaderboard_e(this);
-		setContentPane(easy);
-		revalidate();
-		repaint();
-		pack();
-	}
-	
-	public void leadinter() {
-		inter = new leaderboard_i(this);
-		setContentPane(inter);
-		revalidate();
-		repaint();
-		pack();
-	}
-	
-	public void leadhard() {
-		hard = new leaderboard_h(this);
-		setContentPane(hard);
+		lead = new LeaderBoard(this);
+		setContentPane(lead);
 		revalidate();
 		repaint();
 		pack();
